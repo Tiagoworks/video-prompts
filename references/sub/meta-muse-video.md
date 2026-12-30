@@ -1,15 +1,23 @@
-# Meta Muse Video (Preview Fechado)
+# Meta Muse Video 2
 
-Trate o Meta Muse Video como **preview inicial fechado**, sem lançamento público geral, sem API oficial da Meta e sem contrato oficial fechado de I2V ou referências. Sempre que o usuário precisar gerar o vídeo imediatamente em produção, entregue o prompt já adaptado e ofereça alternativas ativas (Google Veo 3.1, ByteDance Seedance 2.5 ou Kling 4.0).
+Gera vídeos de `4 a 30 s` (**travado em `720p`** nas 6 proporções, áudio nativo priorizando inglês) com até `20` imagens, `5` vídeos (`<= 30 s` totais) e `5` áudios, usando tags case-sensitive (`@Image1`, `@Video1`, `@Audio1`).
 
-## Estrutura observada no preview
+## Estrutura nativa em 5 blocos, retargeting 3D e extensão
 
-- Organize o prompt em prosa contínua cobrindo: escala de plano, suporte de câmera e estética visual, sujeito com arco contínuo em três tempos (abertura, virada e desfecho), contagem explícita de objetos em cena, fala literal quando houver, bloco `AUDIO:` (foley, voz e trilha) e balanço de branco neutro.
-- Por ser preview inicial, sincronia labial fina e física muito rápida ainda oscilam. Prefira ritmo moderado, planos médios estáveis e poucos objetos móveis simultâneos.
-- Explicite a quantidade exata de objetos e personagens para evitar desaparecimentos ou duplicações ao longo do plano.
+- **Abertura por gênero/formato:** estruture na ordem nativa do Muse 2: `1. Gênero/formato + quem -> 2. Look/textura + câmera -> 3. Regras de som/diálogo -> 4. Batidas temporais -> 5. Fechamento (estado/enquadramento final de assentamento + trava de áudio original quando for edição)`. Não use rótulos `SFX:`/`Ambient noise:` do Veo nem blocos `0-5s:` do Kling.
+- **Retargeting 3D (transferir movimento e câmera de um vídeo-guia para outro personagem) e previs (pré-visualização 3D simplificada):** abra com `Follow the camera, positions and timing of @Video1`, mapeando blocos geométricos em materiais e sujeitos reais com prioridade às proporções de `@Image1`.
+- **Embalagens e I2V:** preserva bem rótulos e geometria de produtos quando fornecidos no quadro inicial ou em `@Image1`.
+- **Extensão (`Continue`):** estenda em blocos de `8 a 10 s` a partir do último quadro (mesma proporção), citando o clipe anterior como `the previous video` e escrevendo `Hard cut to` apenas quando quiser corte seco.
+- **Áudio:** falas entre aspas identificando quem fala; em edições, termine com `Keep @Video1's original audio unchanged.` ou `Keep the audio from @Audio1 unchanged.` quando quiser travar a trilha enviada.
 
-## Exemplo pronto
+## Delta exclusivo anti-IA (Muse 2)
 
-> Medium shot with natural handheld documentary framing on a 35 mm lens moving gently beside a bakery workbench, gliding past the blurred edge of a wicker proofing basket in the foreground for natural parallax. A single baker in a flour-dusted navy shirt slides one round sourdough loaf off a wooden peel onto a steel cooling rack holding three other loaves, letting a fine puff of flour drift through warm orange glow from the open deck oven behind him and a soft overhead pendant lamp. He taps the blistered bottom crust twice with his knuckles as thin steam curls upward, gives a brief satisfied nod, and keeps exactly four loaves resting on the rack by the end of the shot under neutral white balance. The baker says: Hollow sound, ready to cool. AUDIO: crisp wooden peel scrape, hollow knuckle thump on crusty bread, low oven hum, quiet bakery room tone, no background music.
+- Em `15 a 30 s`, instrua `Say each quoted line just ONCE in its allotted interval` (evita loop de fala), dê tarefa física às mãos antes da fala e peça atraso humano de enquadramento (`framing responds a fraction late`) contra câmera onisciente.
 
-**Parâmetros externos:** preview fechado sem API pública oficial (demos de referência em `720p`, ~`10` s, áudio e vídeo em passagem única). Para geração imediata hoje, redirecionar para Veo 3.1, Seedance 2.5 ou Kling 4.0.
+## Micro-template sintático
+
+> Clean 3D previs footage matching the full-body stride of @Video1 onto the character from @Image1. Matte neutral studio floor with soft overhead lighting and a steady three-quarter tracking camera. Natural rhythmic footsteps on the studio floor, no music, no dialogue, no subtitles. The character walks steadily forward across the cyclorama with grounded weight transfer and crisp foot contact on every step, settling to a balanced stop at center frame.
+
+## Configurações recomendadas
+
+- **Meta Muse Video 2:** `4-30 s` (padrão `10 s` para máxima aderência), **`720p` fixo**, mesma proporção do vídeo de entrada em extensões.

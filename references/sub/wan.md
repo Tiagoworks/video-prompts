@@ -1,27 +1,22 @@
-# Alibaba Wan 3.0
+# Alibaba Wan 3.0 e HappyWan Prime
 
-Escolha Alibaba Wan (`Wan 3.0` e `Wan 3.0 Prime`) para referências multimodais sem `@`, clonagem de timbre de voz, planos de até 30 segundos a 30 fps e controle preciso de cortes.
+## Alibaba Wan 3.0 (`2 a 30 s`, 30 fps)
 
-## Referências e travamento de sujeito
+- **Abertura e referências sem `@`:** abra com **Sujeito + Cenário + Ação** e cite ativos por índice sem `@` (`Image 1`, `Video 1`, `Audio 1`; até `10` imagens, `5` vídeos `<= 15 s` e `5` áudios `<= 15 s`).
+- **Travas reais na Web UI:** **Referências** e **First+Last Frame** são mutuamente exclusivos (**critério:** use `Referências` para manter rosto/produto em planos livres; use `First+Last Frame` para transição travada entre quadros já prontos). Ao enviar vídeo de entrada, respeite **`duração_entrada + duração_saída <= 30 s`**. Não há `Extend` nativo no Wan 3.0: para estender, exporte o último frame e anime em I2V.
+- **Câmera, multi-plano e áudio:** em aproximações (`push-in`/`zoom-in`), declare o enquadramento final desejado. Em multi-plano, use `Shot 1 [0-5s]` e corte nomeado (`Hard cut to Shot 2 [5-12s]`). Para diálogos PT-BR, o suporte no Wan 3.0 é básico (prefira **HappyWan Prime** para PT-BR nativo); escreva falas entre aspas (`Image 1 says in Brazilian Portuguese: "..."`) e feche com `No background music, no subtitles.`.
+- **Delta exclusivo anti-IA (Wan 3.0):** o áudio nativo tende a sair baixo (`-6 a -9 dB`), então aproxime a fonte sonora/foley em primeiro plano no prompt (e aplique ganho de `+6 a +9 dB` na pós-produção, fora do prompt); fixe o olhar do sujeito até o último frame (tende a virar o rosto no fim do I2V) e declare distância fixa ao pedir `handheld` (tende a fechar zoom).
 
-- Referencie ativos sem `@`: `Image 1`, `Video 1`, `Audio 1` (até 10 imagens, 5 vídeos, 5 áudios e 1 `file` ou `link`). Limite de imagem: JPG, PNG ou WebP até 20 MB (300 a 6000 px por lado).
-- Abra com `Subject locking:` enxuto listando o que preservar e o que descartar, e feche com restrição curta no texto contra troca de rosto ou duplicação.
-- Ao enviar grades de storyboard em 1 imagem, avise `do not animate storyboard grid as single image`.
-- **Armadilha de `prompt_extend`:** deixe `prompt_extend: false` em prompts técnicos detalhados para o modelo não reescrever suas travas de câmera e `Subject locking:`; use `true` apenas em ideias muito curtas ou ao anexar `file`/`link`.
+**Micro-template sintático (Wan 3.0):**
+> Keep the face and outfit from Image 1. The woman sits by a cafe window calmly scrolling a matte black phone while warm afternoon sunlight lights the wooden table. Medium over-the-shoulder shot on a 50mm lens ending on her relaxed nod while keeping her eyes forward. Close clear phone tap on wood and gentle cafe murmur, no background music, no subtitles.
 
-## Cortes, plano único e áudio
+## HappyWan Prime (`2 a 45 s`, 24 fps, PT-BR nativo)
 
-- Para multi-plano, use blocos de 2 a 5 s (`Shot 1 [0-3s]`, `Shot 2 [3-7s]`, podendo marcar diálogos por faixa como `0-8s: ...` e fechar com `Sound: ...`). Para plano único, abra com `Generate single shot, absolutely no hard cuts.` Imobilidade é um comando válido.
-- O Wan tende a inventar diálogo e música se o prompt ficar omisso: declare `No dialogue. No voiceover. No background music.` sempre que quiser silêncio vocal ou sem trilha.
-- Para voz em português com alta fidelidade, combine `Voice timbre references Audio 1` com `Lip sync` no modo Omni.
+- **Referências e travas web:** usa `@Image 1`, `@Video 1`, `@Audio 1` com espaço (até `50` imagens, `10` vídeos `<= 45 s`, `10` áudios `<= 45 s`, teto de `70` arquivos; mutuamente exclusivo com First+Last Frame). `Edit` trava proporção em `adaptive` e mantém a duração do vídeo enviado; `Extend` soma `+2 a 45 s` (antes, depois ou bidirecional).
+- **Texto curto e diálogo PT-BR:** textos curtos em tela funcionam bem com marcação temporal e aspas (`At one second, bold white sans-serif text reads "DIA 3"`). Falas em português aceitam sotaques regionais (`She speaks in Brazilian Portuguese: "Texto com acentos."`).
+- **Delta exclusivo anti-IA (HappyWan):** evite lente olho-de-peixe (gera vinheta azul nos cantos) e ancore 2 marcos de fundo em closes.
 
-## Restrição crítica: Frames vs Omni
+## Configurações recomendadas
 
-- Os modos Frames (`first_frame`/`last_frame`) e Omni (`reference_*`) são mutuamente exclusivos, e Frames não aceita `driving_audio`.
-- Nunca combine `discarding the original backdrop` com `First frame: Use Image 1 as the first frame` quando a foto original tiver outro cenário (isso gera morphing imediato no quadro 2). Use `First frame: Use Image 1` somente quando a foto já estiver no cenário final; para trocar o cenário mantendo o rosto, use apenas `Subject locking:` no modo Omni.
-
-## Exemplo pronto
-
-> Generate single shot, absolutely no hard cuts. Subject locking: keep face, thin silver glasses, and charcoal knit sweater from Image 1 while placing the subject inside a quiet timber-paneled library, discarding the original studio backdrop. Voice timbre references Audio 1 with natural lip sync. Medium close-up on a 50 mm lens with a locked-off tripod camera and soft 45-degree northern window light grazing one side of the face against deep bookshelves in shadow. The speaker leans forward slightly to emphasize a point, blinks naturally, and lifts one corner of a thick cream page with dry fingertips, turning it smoothly onto the wooden desk. Sound: crisp paper rustle and dry, hushed library room tone. No background music. Avoid face swap, duplicate subjects, or distorted fingers.
-
-**Parâmetros externos:** variante (`Wan 3.0` ou `Wan 3.0 Prime`), duração (`2` a `30` s; com `reference_video`, entrada + saída não passa de 30 s), resolução (`480P`, `720P`, `1080P` a 30 fps), `ratio` (`adaptive`, `16:9`, `9:16`, `1:1`), `audio` (`true`/`false`), `prompt_extend` (`false` em prompts detalhados), `seed`.
+- **Wan 3.0:** `2-30 s`, `480p/720p/1080p`, desligar expansor automático em prompts detalhados.
+- **HappyWan Prime:** `2-45 s`, `480p/720p/1080p`, `Extend` antes/depois/bidirecional.

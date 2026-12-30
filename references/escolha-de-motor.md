@@ -1,24 +1,33 @@
 # Escolha Rápida de Motor
 
-Use esta matriz quando o usuário não citar um motor específico ou perguntar qual gerador escolher. Escolha 1 motor primário, explique o motivo em meia linha e carregue o guia correspondente em `references/` (motores principais) ou `references/sub/` (motores especializados).
+Selecione 1 motor primário aplicando esta **ordem de desempate** quando requisitos competirem:
+`1º` Bloqueio duro de plataforma (rosto real, ausência de T2V, idioma obrigatório) > `2º` Modo solicitado (`V2V`, `FLF2V`, `I2V`, `Extend`, `T2V`) > `3º` Fala nativa/lip-sync no idioma alvo > `4º` Duração máxima em passe único > `5º` Resolução/HDR > `6º` Estilo/efeitos.
 
-## Matriz por objetivo do pedido
+**Travas duras e tetos de plano gratuito (checar antes de abrir o sub-guia):**
+- **Seedance 2.6/2.5:** bloqueia upload livre de rostos humanos reais.
+- **Vidu Q4 Preview:** sem T2V (apenas I2V/Ref2V); plano grátis trava em `540p` e `10` refs/mês.
+- **Veo 3.1:** teto de `8 s` (Flow Lite em `720p` sem Extend); **Omni 1.2:** plano grátis fica em `3 a 10 s` (pago libera `11 a 15 s` + `Extend`).
+- **HunyuanVideo 1.5:** apenas inglês/chinês e silencioso; **Pika 2.5:** silencioso, plano grátis trava em `480p`.
 
-| Objetivo principal | Motor primário | Alternativa imediata | Ponto crítico de atenção |
+## Matriz por objetivo e capacidade de áudio
+
+| Objetivo principal | Motor primário | Alternativa | Áudio / PT-BR, uso e guias |
 | :--- | :--- | :--- | :--- |
-| **Fala nativa em português (PT-BR)** | Seedance 2.5 ou Kling 4.0 | Google Veo 3.1 (Vertex/GA) | Evitar Vidu (só EN/ZH/JA) e motores mudos (Runway Gen-4.5, Luma Ray) |
-| **Comercial, produto ou Reels rápido** | Kling 4.0 ou Google Veo 3.1 | Seedance 2.5 | Em Reels/TikTok, bloquear música inventada para o criador usar áudio da plataforma |
-| **Multi-plano nativo (até 30 s)** | Kling 4.0 ou Seedance 2.5 | Alibaba Wan 3.0 | Usar blocos contíguos de 2 a 5 s ou Custom Multi-Shot |
-| **I2V limpo e controlado** | Runway Gen-4.5 ou Kling 4.0 | Google Veo 3.1 ou Luma Ray 3.2 | Runway e Luma são mudos e exigem fraseado estritamente positivo |
-| **Edição cirúrgica de vídeo existente** | Runway Aleph 2.0 (até 30 s, 1080p) | Luma Modify Video V2 ou Seedance Omni | Luma exige estado final positivo (sem `remove`/`replace`); Aleph é mudo |
-| **VFX, HDR e color grading** | Luma Ray 3.2 (16-bit OpenEXR ACES) | Kling 4.0 (10-bit HDR / Dolby Vision) | Luma é mudo e EXR não funciona em Modify Video |
-| **Consistência forte de rosto e personagem** | Vidu Q4 (I2V/Ref até 15 imagens) ou Kling 4.0 | Wan 3.0 ou Runway Act-Two (atuação) | Seedance bloqueia rostos humanos reais sem autorização; Vidu Q4 não tem T2V |
-| **Pipeline local / open-weights** | Lightricks LTX-2.5 (com áudio nativo) | HunyuanVideo 1.5 (mudo, texto 3D) | LTX exige resolução múltipla de 32 (`1920x1088`); Hunyuan exclui UE/UK/KR |
-| **Efeitos rápidos ou ação estilizada** | PixVerse V6/C1 | Pika 2.5 | V6 para multi-plano narrativo; C1 para ação rápida; Pika para efeitos prontos |
+| **Fala nativa em PT-BR** | Kling 4.5 Preview / 4.0 ou MiniMax H3 | HappyWan Prime ou Veo 3.1 | PT oficial (Kling 4.5/4.0, H3, HappyWan); `in Brazilian Portuguese` no Veo 3.1 (`kling-e-runway.md`, `sub/minimax-hailuo-e-luma.md`, `sub/wan.md`, `google-veo.md`) |
+| **Comercial, produto ou Reels rápido** | Kling 4.0 ou Google Veo 3.1 | Seedance 2.6 | Áudio nativo; barre trilha na sintaxe de cada motor (`no music`/`no background music`, ou room tone seco sem `music` no Seedance) (`google-veo.md`, `kling-e-runway.md`, `sub/seedance.md`) |
+| **Multi-plano nativo (15 a 45 s)** | Kling 4.5 Preview / 4.0 ou Seedance 2.6 | HappyWan Prime (45 s) ou Wan 3.0 (30 s) | Áudio nativo; blocos contíguos (`0-3s:` Kling/Seedance; `@Image 1` HappyWan; `Image 1` Wan 3.0) (`kling-e-runway.md`, `sub/seedance.md`, `sub/wan.md`) |
+| **I2V limpo e controlado** | Runway Gen-4.5 ou Kling 4.0 | Veo 3.1 ou Luma Ray 3.2 | Gen-4.5 e Luma T2V/I2V operam em vídeo silencioso (100% visual) (`kling-e-runway.md`, `google-veo.md`, `sub/minimax-hailuo-e-luma.md`) |
+| **Edição cirúrgica de vídeo (V2V)** | Runway Aleph 2.0 (imperativo: remover/trocar objeto) | Luma Ray 3.2 Modify V2 (declarativo: luz/clima preservando áudio) ou Seedance Edit | Aleph é silencioso; Luma Modify preserva áudio original; Seedance suporta áudio (`kling-e-runway.md`, `sub/minimax-hailuo-e-luma.md`, `sub/seedance.md`) |
+| **VFX, HDR e color grading** | Luma Ray 3.2 (HDR / OpenEXR) | Runway Gen-4.5 ou Kling 4.0 | Luma e Runway são silenciosos em T2V/I2V; Kling 4.0 traz áudio nativo (`sub/minimax-hailuo-e-luma.md`, `kling-e-runway.md`) |
+| **Consistência de rosto e personagem** | Vidu Q4 (`@1`/`@2`) ou Kling 4.0 | Wan 3.0 / HappyWan ou Runway Act-Two | Vidu Q4 tem áudio nativo (EN); Act-Two transfere áudio do vídeo-guia (`sub/open-source-e-alternativos.md`, `kling-e-runway.md`, `sub/wan.md`) |
+| **Retargeting 3D (transferir movimento) / previs (pré-visualização 3D)** | Meta Muse Video 2 (`@Video1`) | Seedance 2.6 ou Kling 4.0 | Muse 2 tem áudio nativo (prioriza EN) (`sub/meta-muse-video.md`, `sub/seedance.md`, `kling-e-runway.md`) |
+| **Fluxo local / pesos abertos (texto de prompt)** | Lightricks LTX-2.5 (áudio nativo) | HunyuanVideo 1.5 (silencioso, texto 3D) | LTX-2.5 em parágrafo único; Hunyuan focado em imagem (`sub/open-source-e-alternativos.md`) |
+| **Efeitos rápidos ou ação estilizada** | PixVerse V7 (até 60 s, áudio) | Pika 2.5 (silencioso) / H3 Flex (áudio) | Escolha V7/H3 Flex para som ou Pika 2.5 para visual puro (`sub/open-source-e-alternativos.md`) |
 
-## Mapa de áudio nativo e português
+## Índice de sub-guias (`references/sub/`)
 
-- **Suportam PT-BR nativo:** Seedance 2.5 (`Personagem (emoção): {fala}`), Kling 4.0 (`Personagem (tom): fala`, estéreo 2 canais) e Google Veo 3.1 (`sujeito says: fala` sem aspas). Sempre explicite `in Brazilian Portuguese` no prompt em inglês.
-- **Áudio nativo sem português garantido:** Vidu Q4 / Q3 Pro (EN/ZH/JA), Wan 3.0 (prefira `reference_audio` + `Lip sync` para PT-BR), MiniMax H3 e LTX-2.5 (melhor em inglês).
-- **Motores mudos (sem áudio nativo):** Runway Gen-4.5, Runway Aleph 2.0, Luma Ray 3.2 / 3.14 e HunyuanVideo 1.5. Nunca polua prompts desses motores com blocos de diálogo, SFX ou `"No music"`.
-- **Preview fechado (não recomendar como produção hoje):** Meta Muse Video ainda está em preview inicial sem API pública oficial; se o usuário precisar gerar agora, direcione para Veo 3.1, Seedance 2.5 ou Kling 4.0.
+- **ByteDance Seedance 2.6 e 2.5:** `references/sub/seedance.md`
+- **Alibaba Wan 3.0 e HappyWan Prime:** `references/sub/wan.md`
+- **MiniMax H3 e Luma Ray 3.2 / 3.14:** `references/sub/minimax-hailuo-e-luma.md`
+- **Meta Muse Video 2:** `references/sub/meta-muse-video.md`
+- **LTX-2.5, HunyuanVideo 1.5, Vidu Q4, Pika e PixVerse:** `references/sub/open-source-e-alternativos.md`

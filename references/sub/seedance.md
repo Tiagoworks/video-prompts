@@ -1,30 +1,31 @@
-# ByteDance Seedance 2.5
+# ByteDance Seedance (2.6 e 2.5)
 
-Escolha ByteDance Seedance (`Seedance 2.5` e `Seedance 2.5-flash`) para áudio nativo em 11 idiomas (incluindo português), planos de até 30 segundos e amplo suporte a referências multimodais.
+Planos de `4 a 30 s` com áudio nativo e referências multimodais (`@Image1`, `@Video1`, `@Audio1`) na Web UI (Dreamina / Jimeng).
 
-## Aviso crítico sobre rostos reais
+## Referências, rostos reais e travas web
 
-- O Seedance 2.5 **bloqueia rostos humanos reais sem autorização verificada**. Para rostos reais de clientes ou atores sem autorização na plataforma, use personagem sintético ou direcione para Kling 4.0, Vidu Q4 ou Wan 3.0.
+- **Orçamento de referências:** `Seedance 2.6/2.5 Std` aceita até `30` imagens, `10` vídeos (`<= 30 s` totais) e `10` áudios (`<= 30 s`, teto de `50` arquivos); `Flash` aceita `10/5/5` (`20` arquivos). Declare a função de cada tag nos primeiros tokens (`@Image1 defines outfit only; @Video1 drives camera orbit only`).
+- **Rostos humanos reais bloqueados:** o upload livre de fotos/vídeos de rostos humanos reais é **bloqueado** (`Real human faces are not supported`), aceitando apenas presets, retratos gerados por IA ou biblioteca autorizada. Para rostos reais livres em PT-BR, redirecione para **Kling 4.0** ou **MiniMax H3**.
+- **Travas de modo e resolução:** `Edit`, `Extend` e `First+Last Frame` travam a proporção em **`adaptive`** (mesma proporção do arquivo original); `Draft 480p` existe apenas no **2.5 Std** (não no 2.6 Std); `4K` não existe no Flash.
 
-## Referências multimodais (`@Image1`, `@Video1`, `@Audio1`)
+## Estrutura temporal, redação e som
 
-- Aceita até 30 imagens, 10 vídeos e 10 áudios, com faixa ideal de precisão entre 1 e 8 imagens e 1 a 5 vídeos ou áudios.
-- Padronize sempre as tags no topo do prompt em ordem de entrada (`@Image1`, `@Video1`, `@Audio1`) dizendo exatamente qual atributo extrair e o que descartar (`only face and olive jacket from @Image1, without original background`).
-- Ao enviar vários ângulos do mesmo objeto ou sujeito, agrupe explicitamente (`All three images show one lamp. Only one lamp.`) e acrescente trava contra duplicação (`no duplicate character, no twin effect`).
+- **Abertura:** **Sujeito + Ação principal** na 1ª frase, câmera e luz na 2ª frase e som no fechamento. Em I2V, abra com `Use @Image1 as the first frame.` e descreva apenas o movimento.
+- **Blocos contíguos e single-take:** use intervalos contínuos (`0-5s:`, `5-12s:`, `12-20s:`) separados por linha em branco com 1 ação a cada `3 a 5 s` e `>= 2 s` finais de assentamento. Para tomada contínua, abra com `One continuous unbroken single-take shot.`.
+- **Wrappers e regra anti-Elefante-Rosa (sem a palavra `music`):** no Seedance, escrever `no music` pode acionar geração de trilha sonora (**Efeito Elefante Rosa**). Use `{fala}` para diálogo curto (`<= 16` palavras com acentuação PT-BR completa), `<SFX>` para efeito sonoro pontual, **omita `()` e `【】`** (que podem vazar ruído/artefato) e abra/feche o som com `room tone` seco **sem escrever a palavra `music`**:
+  - Formato de fala: `Personagem in Brazilian Portuguese: {fala com acentos}.`
+  - Fechamento de som: `Sound: <steady sneaker steps on wet concrete>, cool morning breeze, dry quiet room tone, no subtitles.`
+- **Edit e Extend:** em `Edit`, abra com verbo direto (`Replace`, `Remove`, `Add`) + `leave the rest unchanged`; em `Extend`, parta do último quadro mantendo a mesma proporção (ex.: `Continue from the final frame as the runner slows to a walk along the bridge railing while mist clears, keeping the same overcast dawn light.`).
 
-## Ritmo, cortes e áudio nativo em PT-BR
+## Delta exclusivo anti-IA (Seedance)
 
-- **Multi-plano:** use blocos contíguos em segundos inteiros (`0-3s`, `3-7s`, `7-15s`) sem lacunas. Para plano contínuo, abra com `One continuous shot, no jump cuts`.
-- **Fala em português:** explicite `in Brazilian Portuguese` e use `Personagem (emoção): {fala}` para evitar legendas indesejadas.
-- **Trava contra música inventada:** mantenha a política de áudio enxuta no topo e no fechamento listando sinônimos (`No music, BGM, score, soundtrack, synth, or drone; only natural ambience and action sounds`) e marque `Dialogue: None` nos trechos silenciosos, sem deixar esses cabeçalhos sufocarem a prosa cinematográfica.
+- **Áudio seco:** nunca escreva a palavra `music` nem use `()` (aplique `{fala}`, `<SFX>` e `dry quiet room tone`).
+- **Sombras e 3D:** em cenas escuras, ilumine `1 a 2` pontos mais claro com fonte prática única para evitar **VAE cinza** (codificador lavando pretos profundos em cinza); ao usar guias 3D, suba apenas **clay cinza** (modelo 3D cinza fosco sem textura nem cores, evitando vazamento de render CG para a luz real).
 
-## Frames vs Omni (mutuamente exclusivos)
+## Micro-template sintático
 
-- **Modo Frames:** usa `first_frame` e `last_frame` (`ratio: adaptive`), nunca combinado com referências Omni.
-- **Modo Omni:** cobre `reference`, `edit` e `extend`. Em `edit`, defina `duration: -1` para manter a duração original. Como `4K` tem latência maior, valide câmera e bloqueio primeiro com `draft: true` (480p).
+> Use @Image1 as the subject reference. A runner in a navy jacket strides up wet concrete stairs at dawn while mist drifts between buildings. Smooth medium tracking shot on a 35mm lens following from slightly behind. Sound: <steady sneaker steps on wet concrete>, cool morning breeze, dry quiet room tone, no subtitles.
 
-## Exemplo pronto
+## Configurações recomendadas
 
-> Audio policy: No music, BGM, score, soundtrack, synth, or drone; only natural ambience and action sounds. Reference: use only face and olive jacket from @Image1 without original background; no duplicate character, no twin effect. One continuous shot, no jump cuts. Medium tracking shot on a 35 mm lens gliding beside a cyclist as a blurred iron streetlamp post crosses the foreground edge for crisp parallax. Low late-afternoon sunlight backlights swirling damp leaves and casts long warm highlights across wet brick pavement while she squeezes the handbrakes, the front fork compresses firmly, and her boot plants onto the slick brick with a dark contact shadow. Cyclist (slightly breathless, in Brazilian Portuguese): {Cheguei bem na hora.} SFX: crisp rubber brake squeak, wet tire hiss over brick, firm boot step. Natural street ambience. No music, BGM, score, or soundtrack.
-
-**Parâmetros externos:** variante (`Seedance 2.5` ou `2.5-flash`), `duration` (`4` a `30` s, ou `-1` em `edit`), resolução (`480p`, `720p`, `1080p`, `4K`), `generate_audio` (`true`/`false`), `ratio` (`adaptive` ou fixo), `draft` (prévia 480p antes de 4K), `return_last_frame`, `output_format: mov` (em `edit`/`extend`). Não possui `seed` nem `camera_fixed`.
+- **Seedance 2.6 / 2.5:** `4-30 s`, `720p`/`1080p` (`4K` onde liberado no 2.6 Std; `Draft 480p` só no 2.5 Std); `Edit`/`Extend`/`FLF2V` mantêm proporção `adaptive`.
